@@ -19,7 +19,7 @@ export default function AffiliateNoticeFooter() {
         href="https://gohannavi.com"
         target="_blank"
         rel="noopener noreferrer"
-        className="font-display font-black tracking-widest text-[10px] md:text-xs text-[#111111] hover:underline inline-block mt-0.5"
+        className="font-english font-black tracking-widest text-[10px] md:text-xs text-[#111111] hover:underline inline-block mt-0.5"
       >
         GOHANNAVI.COM
       </a>

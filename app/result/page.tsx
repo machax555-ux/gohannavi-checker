@@ -56,13 +56,13 @@ export default function ResultPage() {
   if (loading) return null;
 
   return (
-    <main className="h-full flex flex-col justify-start overflow-y-auto py-2 gap-4 pb-8 max-w-full md:max-w-[1000px] md:mx-auto w-full">
+    <main className="page-result h-full flex flex-col justify-start overflow-y-auto py-2 gap-4 pb-8 max-w-full md:max-w-[1000px] md:mx-auto w-full">
       {/* Header Bar */}
       <header className="flex flex-col gap-3 shrink-0">
         <div className="flex items-center justify-between">
           <Link
             href="/"
-            className="bg-[#121212] text-white px-3 py-1.5 md:px-4 md:py-2 swiss-border text-xs md:text-sm font-black font-display tracking-wider flex items-center gap-1.5 hover:bg-[#EF4444] transition-colors"
+            className="bg-[#121212] text-white px-3 py-1.5 md:px-4 md:py-2 swiss-border text-xs md:text-sm font-black font-english tracking-wider flex items-center gap-1.5 hover:bg-[#EF4444] transition-colors"
           >
             <ArrowLeft className="w-4 h-4 md:w-5 md:h-5" />
             <span>HOME</span>
@@ -82,10 +82,10 @@ export default function ResultPage() {
         </div>
 
         <div className="flex flex-col gap-1 mt-1">
-          <span className="font-display font-black text-xs md:text-sm text-[#111111] tracking-widest">
+          <span className="font-english font-black text-xs md:text-sm text-[#111111] tracking-widest">
             02. ANALYSIS RESULT
           </span>
-          <h1 className="font-display font-black text-3xl md:text-4xl text-[#111111] leading-none">
+          <h1 className="font-black text-3xl md:text-4xl text-[#111111] leading-none">
             判定結果画面
           </h1>
         </div>

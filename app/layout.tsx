@@ -1,21 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Noto_Sans_JP, Unbounded } from "next/font/google";
 import fs from "fs";
 import path from "path";
 import Script from "next/script";
 import "./globals.css";
-
-const notoSansJP = Noto_Sans_JP({
-  variable: "--font-noto-sans-jp",
-  subsets: ["latin"],
-  weight: ["400", "500", "700", "900"],
-});
-
-const unbounded = Unbounded({
-  variable: "--font-unbounded",
-  subsets: ["latin"],
-  weight: ["700", "800", "900"],
-});
 
 function getFoodCheckerIconBase64(): string {
   try {
@@ -106,7 +93,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${notoSansJP.variable} ${unbounded.variable} antialiased h-full w-full overflow-hidden overscroll-none bg-[#FDFBF7] text-[#111111] selection:bg-[#111111] selection:text-[#F5CE42] fixed inset-0`}
+        className="antialiased h-full w-full overflow-hidden overscroll-none bg-[#FDFBF7] text-[#111111] selection:bg-[#111111] selection:text-[#F5CE42] fixed inset-0"
       >
         <div className="fixed inset-0 max-w-[440px] md:max-w-[1200px] mx-auto h-[100dvh] max-h-[100dvh] overflow-hidden overscroll-none bg-[#FDFBF7] sm:border-x-3 sm:border-black flex flex-col p-2.5 sm:p-3.5 md:p-6 justify-between select-none pc-scale-80">
           {children}

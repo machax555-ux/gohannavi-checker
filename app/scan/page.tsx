@@ -14,13 +14,13 @@ export default function ScanPage() {
   const [canUse, setCanUse] = useState(true);
 
   return (
-    <main className="flex-1 flex flex-col justify-between gap-2 py-1 sm:py-2 max-w-full md:max-w-[800px] md:mx-auto w-full min-h-0 overflow-hidden">
+    <main className="page-scan flex-1 flex flex-col justify-between gap-2 py-1 sm:py-2 max-w-full md:max-w-[800px] md:mx-auto w-full min-h-0 overflow-hidden">
       {/* Header Bar */}
       <header className="flex flex-col gap-2 shrink-0">
         <div className="flex items-center justify-between">
           <Link
             href="/"
-            className="bg-[#121212] text-white px-3 py-1.5 md:px-4 md:py-2 swiss-border text-xs md:text-sm font-black font-display tracking-wider flex items-center gap-1.5 hover:bg-[#EF4444] transition-colors"
+            className="bg-[#121212] text-white px-3 py-1.5 md:px-4 md:py-2 swiss-border text-xs md:text-sm font-black font-english tracking-wider flex items-center gap-1.5 hover:bg-[#EF4444] transition-colors"
           >
             <ArrowLeft className="w-4 h-4 md:w-5 md:h-5" />
             <span>HOME</span>
@@ -29,10 +29,10 @@ export default function ScanPage() {
         </div>
 
         <div className="flex flex-col gap-0.5 mt-0.5">
-          <span className="font-display font-black text-xs md:text-sm text-[#111111] tracking-widest">
+          <span className="font-english font-black text-xs md:text-sm text-[#111111] tracking-widest">
             02. SCANNER
           </span>
-          <h1 className="font-display font-black text-2xl sm:text-3xl md:text-4xl text-[#111111] leading-none">
+          <h1 className="font-black text-2xl sm:text-3xl md:text-4xl text-[#111111] leading-none">
             撮影・入力画面
           </h1>
         </div>
@@ -57,7 +57,7 @@ export default function ScanPage() {
               <Loader2 className="w-7 h-7 sm:w-8 sm:h-8 animate-spin" />
             </div>
             <div className="flex flex-col gap-1.5 w-full">
-              <h2 className="font-display font-black text-lg sm:text-xl md:text-2xl text-[#10B981] tracking-wider leading-snug">
+              <h2 className="font-black text-lg sm:text-xl md:text-2xl text-[#10B981] tracking-wider leading-snug">
                 原材料を判定中...
               </h2>
               <p className="text-xs sm:text-sm md:text-base font-extrabold text-white tracking-wide">
@@ -114,7 +114,7 @@ export default function ScanPage() {
             href="https://gohannavi.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-display font-black tracking-widest text-[9px] sm:text-[10px] md:text-xs text-[#111111] hover:underline inline-block"
+            className="font-english font-black tracking-widest text-[9px] sm:text-[10px] md:text-xs text-[#111111] hover:underline inline-block"
           >
             GOHANNAVI.COM
           </a>

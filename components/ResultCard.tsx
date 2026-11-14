@@ -79,13 +79,13 @@ export default function ResultCard({ result }: ResultCardProps) {
       {/* 1. Status Banner Header */}
       <div className={`${banner.cardStyle} p-5 flex flex-col gap-3`}>
         <div className="flex items-center justify-between border-b border-current/20 pb-2">
-          <span className={`font-display font-black text-xs px-2.5 py-0.5 swiss-border-sm ${banner.badgeBg}`}>
+          <span className={`font-english font-black text-xs px-2.5 py-0.5 swiss-border-sm ${banner.badgeBg}`}>
             {formatCategory(result.product_category)}
           </span>
           {banner.icon}
         </div>
         <div>
-          <h2 className="font-display font-black text-xl sm:text-2xl tracking-tight leading-tight">
+          <h2 className="font-black text-xl sm:text-2xl tracking-tight leading-tight">
             {banner.title}
           </h2>
           {banner.sub && (
@@ -98,7 +98,7 @@ export default function ResultCard({ result }: ResultCardProps) {
 
       {/* 2. Summary Quote Card */}
       <div className="swiss-card-white p-5 flex flex-col gap-2">
-        <h3 className="font-display font-black text-xs text-[#111111] tracking-widest border-b-2 border-black pb-1 flex items-center gap-1.5">
+        <h3 className="font-black text-xs text-[#111111] tracking-widest border-b-2 border-black pb-1 flex items-center gap-1.5">
           <AlertCircle className="w-4 h-4 text-[#111111]" />
           <span>判定結果</span>
         </h3>
@@ -110,7 +110,7 @@ export default function ResultCard({ result }: ResultCardProps) {
       {/* 3. Detected Additives List */}
       {showAdditives && (
         <div className="swiss-card-dark p-5 flex flex-col gap-3">
-          <h3 className="font-display font-black text-xs text-[#F5CE42] tracking-widest border-b border-white/20 pb-2">
+          <h3 className="font-english font-black text-xs text-[#F5CE42] tracking-widest border-b border-white/20 pb-2">
             01. DETECTED ADDITIVES ({result.detected_additives.length})
           </h3>
           <div className="flex flex-col gap-3">
@@ -121,7 +121,7 @@ export default function ResultCard({ result }: ResultCardProps) {
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-extrabold text-base text-[#111111]">{item.name}</span>
-                  <span className="font-display font-black text-[10px] bg-[#121212] text-[#F5CE42] px-2 py-0.5 shrink-0">
+                  <span className="font-english font-black text-[10px] bg-[#121212] text-[#F5CE42] px-2 py-0.5 shrink-0">
                     {item.category || "添加物"}
                   </span>
                 </div>
@@ -139,7 +139,7 @@ export default function ResultCard({ result }: ResultCardProps) {
       {/* 4. この商品の原材料 */}
       {hasIngredients && (
         <div className="swiss-card-white p-5 flex flex-col gap-3">
-          <h3 className="font-display font-black text-xs text-[#111111] tracking-widest border-b-2 border-black pb-2 flex items-center gap-1.5">
+          <h3 className="font-black text-xs text-[#111111] tracking-widest border-b-2 border-black pb-2 flex items-center gap-1.5">
             <ShieldCheck className="w-4 h-4 text-[#111111]" />
             <span>この商品の原材料</span>
           </h3>

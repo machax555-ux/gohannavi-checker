@@ -48,7 +48,7 @@ export default function HomePage() {
   };
 
   return (
-    <main className="h-full max-h-full flex flex-col justify-between overflow-hidden select-none">
+    <main className="page-home h-full max-h-full flex flex-col justify-between overflow-hidden select-none">
       {/* 1. Header Row */}
       <header className="flex flex-col gap-1 shrink-0">
         <div className="flex items-center justify-between">
@@ -70,7 +70,7 @@ export default function HomePage() {
         {/* Mega Typography Header (Shifted in PWA standalone mode via @media display-mode: standalone) */}
         <div className="flex flex-col gap-0.5 mt-0.5 md:flex-row md:items-end md:justify-between md:mt-1 pwa-title-shift">
           <div>
-            <h1 className="font-display font-black text-3xl sm:text-4xl md:text-3xl lg:text-4xl leading-none tracking-tight text-[#111111]">
+            <h1 className="font-english font-black text-3xl sm:text-4xl md:text-3xl lg:text-4xl leading-none tracking-tight text-[#111111]">
               FOOD<br className="md:hidden" /> <span className="hidden md:inline"></span>CHECKER
             </h1>
             <p className="text-[11px] sm:text-xs md:text-xs font-black text-[#111111] tracking-wider mt-0.5">
@@ -97,7 +97,7 @@ export default function HomePage() {
           className="swiss-card-dark p-3.5 sm:p-4 flex flex-col gap-2.5 group hover:opacity-95 transition-opacity cursor-pointer block"
         >
           <div className="flex items-center justify-between border-b border-white/20 pb-1">
-            <span className="font-display font-black text-[11px] sm:text-xs text-[#F5CE42] tracking-widest">
+            <span className="font-english font-black text-[11px] sm:text-xs text-[#F5CE42] tracking-widest">
               01. DATABASE
             </span>
             <span className="text-[10px] sm:text-[11px] text-white/60 font-bold">無添加商品検索</span>
@@ -112,7 +112,7 @@ export default function HomePage() {
         {/* 02. SCANNER Card */}
         <div className="swiss-card-dark p-3.5 pb-4.5 sm:p-4 sm:pb-5 flex flex-col gap-2.5 relative overflow-hidden">
           <div className="flex items-center justify-between border-b border-white/20 pb-1">
-            <span className="font-display font-black text-[11px] sm:text-xs text-[#F5CE42] tracking-widest">
+            <span className="font-english font-black text-[11px] sm:text-xs text-[#F5CE42] tracking-widest">
               02. SCANNER
             </span>
             <span className="text-[10px] sm:text-[11px] text-[#F5CE42] font-black">判定解析</span>
@@ -141,14 +141,14 @@ export default function HomePage() {
 
         {/* 03. HOW IT WORKS Section */}
         <section className="swiss-card-white p-3 sm:p-3.5 flex flex-col gap-2">
-          <h3 className="font-display font-black text-[10px] sm:text-xs text-[#111111] tracking-widest border-b border-black pb-1 flex items-center justify-between">
-            <span>03. HOW IT WORKS</span>
+          <h3 className="font-black text-[10px] sm:text-xs text-[#111111] tracking-widest border-b border-black pb-1 flex items-center justify-between">
+            <span className="font-english">03. HOW IT WORKS</span>
             <span className="font-bold text-[10px] sm:text-[11px]">使い方</span>
           </h3>
 
           <div className="flex items-center justify-around gap-2 py-1">
             <div className="flex items-center gap-1.5">
-              <span className="font-display font-black text-[10px] bg-[#111111] text-[#F5CE42] px-1.5 py-0.3 shrink-0">
+              <span className="font-english font-black text-[10px] bg-[#111111] text-[#F5CE42] px-1.5 py-0.3 shrink-0">
                 01
               </span>
               <p className="font-extrabold text-xs sm:text-sm text-[#111111] leading-none">
@@ -159,7 +159,7 @@ export default function HomePage() {
             <span className="text-[#888888] text-xs font-black">→</span>
 
             <div className="flex items-center gap-1.5">
-              <span className="font-display font-black text-[10px] bg-[#111111] text-[#F5CE42] px-1.5 py-0.3 shrink-0">
+              <span className="font-english font-black text-[10px] bg-[#111111] text-[#F5CE42] px-1.5 py-0.3 shrink-0">
                 02
               </span>
               <p className="font-extrabold text-xs sm:text-sm text-[#111111] leading-none">
@@ -173,7 +173,7 @@ export default function HomePage() {
         {mounted && !isStandalone && (
           <div className="swiss-card-dark p-2.5 sm:p-3 flex flex-col gap-1.5 group cursor-pointer block">
             <div className="flex items-center justify-between">
-              <span className="font-display font-black text-[9px] sm:text-[10px] text-[#F5CE42] tracking-widest">
+              <span className="font-english font-black text-[9px] sm:text-[10px] text-[#F5CE42] tracking-widest">
                 04. INSTALL
               </span>
             </div>
@@ -197,7 +197,7 @@ export default function HomePage() {
             className="swiss-card-dark p-4.5 flex flex-col justify-between gap-3 group hover:opacity-95 transition-opacity cursor-pointer block flex-1"
           >
             <div className="flex items-center justify-between border-b border-white/20 pb-1">
-              <span className="font-display font-black text-xs text-[#F5CE42] tracking-widest">
+              <span className="font-english font-black text-xs text-[#F5CE42] tracking-widest">
                 01. DATABASE
               </span>
               <span className="text-[11px] text-white/60 font-bold">無添加商品データベース</span>
@@ -221,15 +221,15 @@ export default function HomePage() {
 
           {/* 03. HOW IT WORKS Card */}
           <section className="swiss-card-white p-4 flex flex-col justify-between gap-2 flex-1">
-            <h3 className="font-display font-black text-xs text-[#111111] tracking-widest border-b border-black pb-1 flex items-center justify-between">
-              <span>03. HOW IT WORKS</span>
+            <h3 className="font-black text-xs text-[#111111] tracking-widest border-b border-black pb-1 flex items-center justify-between">
+              <span className="font-english">03. HOW IT WORKS</span>
               <span className="text-[11px]">アプリの使い方</span>
             </h3>
 
             <div className="grid grid-cols-2 gap-3 my-auto">
               <div className="flex flex-col gap-1 p-2.5 bg-[#FAF9F5] swiss-border-sm">
                 <div className="flex items-center gap-1">
-                  <span className="font-display font-black text-[10px] bg-[#111111] text-[#F5CE42] px-1.5 py-0.2 shrink-0">
+                  <span className="font-english font-black text-[10px] bg-[#111111] text-[#F5CE42] px-1.5 py-0.2 shrink-0">
                     STEP 01
                   </span>
                 </div>
@@ -241,7 +241,7 @@ export default function HomePage() {
 
               <div className="flex flex-col gap-1 p-2.5 bg-[#FAF9F5] swiss-border-sm">
                 <div className="flex items-center gap-1">
-                  <span className="font-display font-black text-[10px] bg-[#111111] text-[#F5CE42] px-1.5 py-0.2 shrink-0">
+                  <span className="font-english font-black text-[10px] bg-[#111111] text-[#F5CE42] px-1.5 py-0.2 shrink-0">
                     STEP 02
                   </span>
                 </div>
@@ -259,7 +259,7 @@ export default function HomePage() {
           {/* 02. SCANNER Card */}
           <div className="swiss-card-dark p-4.5 flex flex-col justify-between gap-3 flex-1 relative overflow-hidden">
             <div className="flex items-center justify-between border-b border-white/20 pb-1">
-              <span className="font-display font-black text-xs text-[#F5CE42] tracking-widest">
+              <span className="font-english font-black text-xs text-[#F5CE42] tracking-widest">
                 02. SCANNER
               </span>
               <span className="text-[11px] text-[#F5CE42] font-black">メイン解析機能</span>
@@ -294,7 +294,7 @@ export default function HomePage() {
           {mounted && !isStandalone && (
             <div className="swiss-card-dark p-3.5 flex flex-col justify-between gap-2 group cursor-pointer block">
               <div className="flex items-center justify-between border-b border-white/20 pb-1">
-                <span className="font-display font-black text-[11px] text-[#F5CE42] tracking-widest">
+                <span className="font-english font-black text-[11px] text-[#F5CE42] tracking-widest">
                   04. INSTALL
                 </span>
                 <span className="text-[10px] text-white/60 font-bold">PWAアプリ化</span>
@@ -319,7 +319,7 @@ export default function HomePage() {
           href="https://gohannavi.com"
           target="_blank"
           rel="noopener noreferrer"
-          className="font-display font-black tracking-widest text-[9px] sm:text-[10px] md:text-xs text-[#111111] hover:underline"
+          className="font-english font-black tracking-widest text-[9px] sm:text-[10px] md:text-xs text-[#111111] hover:underline"
         >
           GOHANNAVI.COM
         </a>
@@ -327,7 +327,7 @@ export default function HomePage() {
           href="https://gohannavi.com"
           target="_blank"
           rel="noopener noreferrer"
-          className="bg-[#111111] text-white px-2 py-0.5 md:px-3 md:py-1 font-display font-black text-[9px] md:text-xs tracking-wider hover:bg-[#EF4444] transition-colors flex items-center gap-1.5"
+          className="bg-[#111111] text-white px-2 py-0.5 md:px-3 md:py-1 font-english font-black text-[9px] md:text-xs tracking-wider hover:bg-[#EF4444] transition-colors flex items-center gap-1.5"
         >
           <span>READ BLOG</span>
           <ExternalLink className="w-3 h-3 md:w-3.5 md:h-3.5" />
@@ -347,7 +347,7 @@ export default function HomePage() {
 
             <div className="flex items-center gap-2 border-b-2 border-black pb-1.5">
               <Smartphone className="w-4 h-4 text-[#EF4444]" />
-              <h3 className="font-display font-black text-xs sm:text-sm text-[#111111]">
+              <h3 className="font-black text-xs sm:text-sm text-[#111111]">
                 ホーム画面への追加方法
               </h3>
             </div>
@@ -358,7 +358,7 @@ export default function HomePage() {
 
             <div className="flex flex-col gap-2 my-0.5">
               <div className="flex items-start gap-2 bg-[#FAF9F5] p-2 swiss-border-sm">
-                <span className="font-display font-black text-[10px] bg-[#111111] text-[#F5CE42] w-4 h-4 flex items-center justify-center shrink-0 mt-0.5">
+                <span className="font-english font-black text-[10px] bg-[#111111] text-[#F5CE42] w-4 h-4 flex items-center justify-center shrink-0 mt-0.5">
                   1
                 </span>
                 <p className="text-[11px] font-bold text-[#111111] leading-snug">
@@ -367,7 +367,7 @@ export default function HomePage() {
               </div>
 
               <div className="flex items-start gap-2 bg-[#FAF9F5] p-2 swiss-border-sm">
-                <span className="font-display font-black text-[10px] bg-[#111111] text-[#F5CE42] w-4 h-4 flex items-center justify-center shrink-0 mt-0.5">
+                <span className="font-english font-black text-[10px] bg-[#111111] text-[#F5CE42] w-4 h-4 flex items-center justify-center shrink-0 mt-0.5">
                   2
                 </span>
                 <p className="text-[11px] font-bold text-[#111111] leading-snug">

@@ -1,7 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getGeminiModel, AdditiveCheckResult } from "@/lib/gemini";
+import {
+  AdditiveCheckResult,
+  GeminiRequestError,
+  GEMINI_MODEL_PRIORITY,
+  generateWithGeminiFallback,
+  getSafeGeminiFailure,
+  getGeminiModel,
+} from "@/lib/gemini";
 
-export const maxDuration = 15;
+export const maxDuration = 45;
 export const dynamic = "force-dynamic";
 
 const SYSTEM_PROMPT = `あなたは日本の食品添加物の専門家です。
@@ -53,7 +60,6 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const model = getGeminiModel();
     let promptParts: any[] = [SYSTEM_PROMPT];
 
     if (type === "image" && imageData) {
@@ -72,8 +78,19 @@ export async function POST(req: NextRequest) {
       promptParts.push(`原材料名:\n${text}`);
     }
 
-    const result = await model.generateContent(promptParts);
-    const responseText = result.response.text();
+    const geminiRequest = await generateWithGeminiFallback((modelName, timeoutMs) =>
+      getGeminiModel(modelName).generateContent(promptParts, { timeout: timeoutMs }),
+    );
+    console.info("Gemini request completed", {
+      selectedModel: GEMINI_MODEL_PRIORITY[0],
+      model: geminiRequest.model,
+      attempts: geminiRequest.attempts,
+      fallbackOccurred: geminiRequest.fallbackOccurred,
+      fallbackModel: geminiRequest.fallbackOccurred ? geminiRequest.model : null,
+      finalModel: geminiRequest.model,
+      durationMs: geminiRequest.durationMs,
+    });
+    const responseText = geminiRequest.result.response.text();
 
     // Clean potential markdown wrap ```json ... ```
     const cleanedText = responseText.replace(/```json/g, "").replace(/```/g, "").trim();
@@ -105,39 +122,39 @@ export async function POST(req: NextRequest) {
     }
 
     return NextResponse.json(parsed);
-  } catch (error: any) {
-    console.error("Gemini API Check Error:", error);
-
-    // 503 (Service Unavailable) or 429 (Rate Limit) / Busy / Overloaded Errors
-    const isBusyOrUnavailable =
-      error?.status === 503 ||
-      error?.statusCode === 503 ||
-      error?.status === 429 ||
-      error?.statusCode === 429 ||
-      (typeof error?.message === "string" &&
-        (error.message.includes("503") ||
-         error.message.includes("429") ||
-         error.message.includes("Service Unavailable") ||
-         error.message.includes("Too Many Requests") ||
-         error.message.includes("RESOURCE_EXHAUSTED") ||
-         error.message.includes("overloaded") ||
-         error.message.includes("quota")));
-
-    if (isBusyOrUnavailable) {
+  } catch (error: unknown) {
+    if (error instanceof GeminiRequestError) {
+      console.warn("Gemini request failed safely", {
+        selectedModel: GEMINI_MODEL_PRIORITY[0],
+        classification: error.classification,
+        status: error.status,
+        attempts: error.attempts,
+        fallbackModel:
+          error.attempts.find((attempt) => attempt.model !== GEMINI_MODEL_PRIORITY[0])?.model ?? null,
+        finalModel: error.attempts.at(-1)?.model ?? null,
+        durationMs: error.durationMs,
+      });
+      const safeFailure = getSafeGeminiFailure(error);
       return NextResponse.json(
-        { error: "アクセス集中につき、時間おいて再度お試しください。" },
-        { status: 503 }
+        { error: safeFailure.message },
+        { status: safeFailure.status }
       );
     }
 
     if (error instanceof SyntaxError) {
+      console.warn("Gemini response JSON parse failed safely");
       return NextResponse.json(
         { error: "原材料名を読み取れませんでした" },
         { status: 400 }
       );
     }
 
-    // Default Fallback Error Message (No raw English/stack traces exposed to user)
+    console.error("Gemini check failed safely", {
+      selectedModel: GEMINI_MODEL_PRIORITY[0],
+      classification: "unknown",
+      fallbackModel: null,
+      finalModel: null,
+    });
     return NextResponse.json(
       { error: "アクセス集中につき、時間おいて再度お試しください。" },
       { status: 500 }

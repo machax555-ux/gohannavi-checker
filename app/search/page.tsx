@@ -79,13 +79,13 @@ export default function SearchPage() {
   };
 
   return (
-    <main ref={mainRef} className="flex-1 flex flex-col justify-start overflow-y-auto py-2 gap-3 pb-6 max-w-full md:max-w-[1200px] md:mx-auto w-full">
+    <main ref={mainRef} className="page-search flex-1 flex flex-col justify-start overflow-y-auto py-2 gap-3 pb-6 max-w-full md:max-w-[1200px] md:mx-auto w-full">
       {/* Header Bar */}
       <header className="flex flex-col gap-2.5 shrink-0">
         <div className="flex items-center justify-between">
           <Link
             href="/"
-            className="bg-[#121212] text-white px-3 py-1.5 md:px-4 md:py-2 swiss-border text-xs md:text-sm font-black font-display tracking-wider flex items-center gap-1.5 hover:bg-[#EF4444] transition-colors"
+            className="bg-[#121212] text-white px-3 py-1.5 md:px-4 md:py-2 swiss-border text-xs md:text-sm font-black font-english tracking-wider flex items-center gap-1.5 hover:bg-[#EF4444] transition-colors"
           >
             <ArrowLeft className="w-4 h-4 md:w-5 md:h-5" />
             <span>HOME</span>
@@ -105,10 +105,10 @@ export default function SearchPage() {
         </div>
 
         <div className="flex flex-col gap-1 mt-1">
-          <span className="font-display font-black text-xs md:text-sm text-[#111111] tracking-widest">
+          <span className="font-english font-black text-xs md:text-sm text-[#111111] tracking-widest">
             01. DATABASE
           </span>
-          <h1 className="font-display font-black text-3xl md:text-4xl text-[#111111] leading-none">
+          <h1 className="font-black text-3xl md:text-4xl text-[#111111] leading-none">
             無添加商品検索
           </h1>
         </div>
@@ -125,7 +125,7 @@ export default function SearchPage() {
 
       {/* Search Input Box */}
       <div className="swiss-card-white p-4 sm:p-5 flex flex-col gap-2.5 shrink-0">
-        <span className="font-display font-black text-xs md:text-sm text-[#111111] tracking-widest border-b-2 border-black pb-1.5">
+        <span className="font-english font-black text-xs md:text-sm text-[#111111] tracking-widest border-b-2 border-black pb-1.5">
           SEARCH KEYWORD
         </span>
         <form onSubmit={handleFormSubmit} className="flex gap-2">
@@ -172,7 +172,7 @@ export default function SearchPage() {
           {mounted && !isStandalone && (
             <div className="swiss-card-dark p-3.5 sm:p-4 flex flex-col gap-2.5 group cursor-pointer block shrink-0">
               <div className="flex items-center justify-between border-b border-white/20 pb-1">
-                <span className="font-display font-black text-[11px] sm:text-xs text-[#F5CE42] tracking-widest">
+                <span className="font-english font-black text-[11px] sm:text-xs text-[#F5CE42] tracking-widest">
                   INSTALL
                 </span>
               </div>
@@ -204,7 +204,7 @@ export default function SearchPage() {
             href="https://gohannavi.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-display font-black tracking-widest text-[10px] md:text-xs text-[#111111] hover:underline inline-block"
+            className="font-english font-black tracking-widest text-[10px] md:text-xs text-[#111111] hover:underline inline-block"
           >
             GOHANNAVI.COM
           </a>
@@ -224,7 +224,7 @@ export default function SearchPage() {
 
             <div className="flex items-center gap-2 border-b-2 border-black pb-1.5">
               <Smartphone className="w-4 h-4 text-[#EF4444]" />
-              <h3 className="font-display font-black text-xs sm:text-sm text-[#111111]">
+              <h3 className="font-black text-xs sm:text-sm text-[#111111]">
                 ホーム画面への追加方法
               </h3>
             </div>
@@ -235,7 +235,7 @@ export default function SearchPage() {
 
             <div className="flex flex-col gap-2 my-0.5">
               <div className="flex items-start gap-2 bg-[#FAF9F5] p-2 swiss-border-sm">
-                <span className="font-display font-black text-[10px] bg-[#111111] text-[#F5CE42] w-4 h-4 flex items-center justify-center shrink-0 mt-0.5">
+                <span className="font-english font-black text-[10px] bg-[#111111] text-[#F5CE42] w-4 h-4 flex items-center justify-center shrink-0 mt-0.5">
                   1
                 </span>
                 <p className="text-[11px] font-bold text-[#111111] leading-snug">
@@ -244,7 +244,7 @@ export default function SearchPage() {
               </div>
 
               <div className="flex items-start gap-2 bg-[#FAF9F5] p-2 swiss-border-sm">
-                <span className="font-display font-black text-[10px] bg-[#111111] text-[#F5CE42] w-4 h-4 flex items-center justify-center shrink-0 mt-0.5">
+                <span className="font-english font-black text-[10px] bg-[#111111] text-[#F5CE42] w-4 h-4 flex items-center justify-center shrink-0 mt-0.5">
                   2
                 </span>
                 <p className="text-[11px] font-bold text-[#111111] leading-snug">

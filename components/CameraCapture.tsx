@@ -117,23 +117,23 @@ export default function CameraCapture({
         body: JSON.stringify(payload),
       });
 
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
 
       if (!res.ok) {
-        throw new Error(data.error || "判定処理に失敗しました");
+        const safeMessage = typeof data?.error === "string" ? data.error : "判定処理に失敗しました。";
+        throw new Error(safeMessage);
       }
 
       incrementUsage();
       sessionStorage.setItem("gohannavi_result", JSON.stringify(data));
       router.push("/result");
-    } catch (err: any) {
-      console.error(err);
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : "";
       if (onError) {
-        const msg = err?.message;
-        if (!msg || /[a-zA-Z]{5,}/.test(msg) || msg.includes("Failed to fetch") || msg.includes("Error")) {
+        if (!message || /[a-zA-Z]{5,}/.test(message) || message.includes("Failed to fetch") || message.includes("Error")) {
           onError("アクセス集中につき、時間おいて再度お試しください。");
         } else {
-          onError(msg);
+          onError(message);
         }
       }
       if (onEndLoading) onEndLoading();
@@ -150,7 +150,7 @@ export default function CameraCapture({
             setActiveTab("camera");
             if (onError) onError("");
           }}
-          className={`py-3 text-xs font-black font-display tracking-wider transition-colors flex items-center justify-center gap-2 ${
+          className={`py-3 text-xs font-black font-english tracking-wider transition-colors flex items-center justify-center gap-2 ${
             activeTab === "camera"
               ? "bg-[#F5CE42] text-[#111111]"
               : "bg-transparent text-white hover:text-[#F5CE42]"
@@ -165,7 +165,7 @@ export default function CameraCapture({
             setActiveTab("text");
             if (onError) onError("");
           }}
-          className={`py-3 text-xs font-black font-display tracking-wider transition-colors flex items-center justify-center gap-2 ${
+          className={`py-3 text-xs font-black font-english tracking-wider transition-colors flex items-center justify-center gap-2 ${
             activeTab === "text"
               ? "bg-[#F5CE42] text-[#111111]"
               : "bg-transparent text-white hover:text-[#F5CE42]"
@@ -233,7 +233,7 @@ export default function CameraCapture({
             /* Image Preview Area */
             <div className="swiss-card-white p-4 flex flex-col items-center gap-3">
               <div className="w-full flex justify-between items-center border-b-2 border-black pb-2">
-                <span className="font-display font-black text-xs text-[#111111] tracking-widest">
+                <span className="font-english font-black text-xs text-[#111111] tracking-widest">
                   SELECTED IMAGE
                 </span>
                 <button
@@ -260,7 +260,7 @@ export default function CameraCapture({
       {/* Text Mode Area */}
       {activeTab === "text" && (
         <div className="swiss-card-dark p-4 flex flex-col gap-2">
-          <span className="font-display font-black text-xs text-[#F5CE42] tracking-widest border-b border-white/20 pb-1">
+          <span className="font-english font-black text-xs text-[#F5CE42] tracking-widest border-b border-white/20 pb-1">
             INPUT INGREDIENT TEXT
           </span>
           <textarea

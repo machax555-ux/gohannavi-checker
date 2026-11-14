@@ -35,7 +35,7 @@ export default function UsageLimit({ onLimitCheck }: UsageLimitProps) {
   }
 
   return (
-    <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#121212] text-white swiss-border rounded-none text-xs font-black tracking-wider font-display select-none">
+    <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#121212] text-white swiss-border rounded-none text-xs font-black tracking-wider font-english select-none">
       <span className="w-2 h-2 rounded-full bg-[#EF4444] animate-pulse shrink-0" />
       <span>DAY {remaining}/10回</span>
     </div>

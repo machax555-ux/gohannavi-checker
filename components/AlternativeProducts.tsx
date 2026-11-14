@@ -26,7 +26,7 @@ export default function AlternativeProducts({
       {/* 03. CLEAN ALTERNATIVES Header Banner (Output ONLY when NOT unreadable / NOT 不明) */}
       {!isUnreadable && (
         <div className="swiss-card-dark p-5 flex flex-col gap-3">
-          <span className="font-display font-black text-xs text-[#F5CE42] tracking-widest border-b border-white/20 pb-1">
+          <span className="font-english font-black text-xs text-[#F5CE42] tracking-widest border-b border-white/20 pb-1">
             03. CLEAN ALTERNATIVES
           </span>
 
@@ -66,7 +66,7 @@ export default function AlternativeProducts({
       {/* Blog Link Card (Output on both readable & unreadable states) */}
       <div className="swiss-card-white p-5 flex flex-col gap-3">
         <div className="flex items-center justify-between border-b-2 border-black pb-1">
-          <span className="font-display font-black text-xs text-[#111111] tracking-widest">
+          <span className="font-english font-black text-xs text-[#111111] tracking-widest">
             GOHANNAVI BLOG
           </span>
           <BookOpen className="w-4 h-4 text-[#111111]" />
@@ -82,7 +82,7 @@ export default function AlternativeProducts({
           href={blogUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="w-full py-3 bg-[#121212] hover:bg-[#222222] text-[#F5CE42] swiss-border font-display font-black text-xs text-center flex items-center justify-center gap-2 transition-colors"
+          className="w-full py-3 bg-[#121212] hover:bg-[#222222] text-[#F5CE42] swiss-border font-english font-black text-xs text-center flex items-center justify-center gap-2 transition-colors"
         >
           <span>READ ARTICLE / 記事を読む</span>
           <ExternalLink className="w-3.5 h-3.5" />

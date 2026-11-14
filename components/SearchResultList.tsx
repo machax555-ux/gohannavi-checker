@@ -249,7 +249,7 @@ export default function SearchResultList({
             <span>
               「<strong>{fetchedKeyword}</strong>」の検索結果
             </span>
-            <span className="font-display">
+            <span className="font-english">
               {products.length} / {total} 件
             </span>
           </div>
@@ -258,7 +258,7 @@ export default function SearchResultList({
           <div className="flex flex-col gap-3.5">
             <div className="grid grid-cols-1 gap-3.5">
               {products.map((item) => (
-                <div key={item.id} className="swiss-card-white p-4 flex flex-col justify-between gap-3 h-full">
+                <div key={item.id} className="product-card swiss-card-white p-4 flex flex-col justify-between gap-3 h-full">
                   <div className="flex flex-col gap-3">
                     {/* Top Image & Title + 口コミを見る */}
                     <div className="flex gap-3 items-start">
@@ -281,12 +281,12 @@ export default function SearchResultList({
                         </div>
                       )}
 
-                      <div className="flex-1 flex flex-col justify-between h-20 min-w-0">
+                      <div className="flex-1 flex flex-col justify-between min-h-20 min-w-0">
                         <a
                           href={item.titleUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-extrabold text-xs sm:text-sm text-[#111111] line-clamp-2 hover:underline leading-snug"
+                          className="font-extrabold text-xs sm:text-sm text-[#111111] hover:underline leading-snug break-words"
                         >
                           {item.title}
                         </a>
@@ -304,7 +304,7 @@ export default function SearchResultList({
                     {item.ingredients && (
                       <div className="bg-[#F5CE42]/20 p-2.5 swiss-border-sm text-xs leading-relaxed text-[#333333] font-bold">
                         <span className="text-[#111111] block mb-0.5 font-extrabold">【原材料名】</span>
-                        <p className="line-clamp-2">{item.ingredients}</p>
+                        <p className="break-words">{item.ingredients}</p>
                       </div>
                     )}
                   </div>
