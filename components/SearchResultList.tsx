@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { Loader2, ExternalLink, ShoppingBag, AlertCircle, MessageSquare, ArrowUp } from "lucide-react";
+import { Loader2, ExternalLink, ShoppingBag, AlertCircle, ArrowUp } from "lucide-react";
 import { generateAmazonLink, formatCleanCategory } from "@/lib/affiliateLinks";
 import AdBanner from "@/components/AdBanner";
 
@@ -260,7 +260,7 @@ export default function SearchResultList({
               {products.map((item) => (
                 <div key={item.id} className="product-card swiss-card-white p-4 flex flex-col justify-between gap-3 h-full">
                   <div className="flex flex-col gap-3">
-                    {/* Top Image & Title + 口コミを見る */}
+                    {/* Top Image & Title */}
                     <div className="flex gap-3 items-start">
                       {item.imageUrl ? (
                         <a
@@ -291,12 +291,6 @@ export default function SearchResultList({
                           {item.title}
                         </a>
 
-                        <div className="flex items-center gap-1.5 text-[#3B7A87] pb-0.5">
-                          <MessageSquare className="w-4 h-4 fill-[#3B7A87] text-[#3B7A87]" />
-                          <span className="font-extrabold text-xs tracking-wide text-[#3B7A87]">
-                            口コミを見る
-                          </span>
-                        </div>
                       </div>
                     </div>
 
