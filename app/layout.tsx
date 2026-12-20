@@ -18,7 +18,7 @@ const foodCheckerIconBase64 = getFoodCheckerIconBase64();
 
 export const metadata: Metadata = {
   title: "FOOD CHECKER | ごはんなび食品添加物チェッカー",
-  description: "原材料を撮るだけで気になる添加物を瞬時に検出。安全な無添加商品の購入までフルサポート。",
+  description: "食品の原材料表示を写真やテキストで入力し、気になる添加物を確認できる食品添加物チェッカー。無添加食品の商品検索にもご利用いただけます。",
   manifest: "/manifest.json?v=13",
   icons: {
     icon: [{ url: "/favicon-transparent.png?v=13", type: "image/png" }],
